@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.succ.succsclaims.mixin.create",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockBreakingKineticBlockEntityMixin",
+    "BlockBreakingMovementBehaviourMixin",
+    "ContraptionMixin",
+    "HarvesterMovementBehaviourMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
