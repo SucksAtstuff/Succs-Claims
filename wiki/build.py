@@ -44,7 +44,7 @@ def main():
     wiki, out = Path(sys.argv[1]), Path(sys.argv[2])
     shutil.rmtree(out, ignore_errors=True)
     (out / "img" / "thumb").mkdir(parents=True)
-    for f in ("style.css", "site.js", "logo.svg"):
+    for f in ("style.css", "site.js", "logo.png"):
         shutil.copy(THEME / f, out / f)
     (out / ".nojekyll").write_text("")
 
@@ -246,7 +246,7 @@ class Site:
         return f"""
 <section class="hero" style="{hero_style}">
   <div class="hero-inner">
-    <img class="hero-icon" src="logo.svg" alt="" width="104" height="104">
+    <img class="hero-icon" src="logo.png" alt="" width="148" height="148">
     <p class="eyebrow light">Minecraft 1.21.1 · NeoForge · JourneyMap</p>
     <h1>{html.escape(title)}</h1>
     <div class="hero-lede">{intro_html}</div>

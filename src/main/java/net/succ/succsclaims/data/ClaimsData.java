@@ -11,7 +11,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.neoforged.neoforge.common.NeoForge;
 import net.succ.succsclaims.SuccsClaims;
+import net.succ.succsclaims.api.TeamChangeEvent;
 import net.succ.succsclaims.network.ClaimSync;
 import net.succ.succsclaims.team.Team;
 import net.succ.succsclaims.team.TeamRank;
@@ -92,24 +94,33 @@ public class ClaimsData extends SavedData {
 
     /** Creates a party owned by the player. The caller moves their personal claims over (see ClaimManager). */
     public Team createParty(UUID owner, String name) {
+        UUID old = teamIdOf(owner);
         Team team = new Team(UUID.randomUUID(), name, false, owner);
         teams.put(team.id(), team);
         playerParty.put(owner, team.id());
         setDirty();
+        NeoForge.EVENT_BUS.post(new TeamChangeEvent(owner, old, team.id()));
         return team;
     }
 
     public void addMember(Team party, UUID player) {
+        UUID old = teamIdOf(player);
         party.putMember(player, TeamRank.MEMBER);
         party.invites().remove(player);
         playerParty.put(player, party.id());
         setDirty();
+        NeoForge.EVENT_BUS.post(new TeamChangeEvent(player, old, party.id()));
     }
 
     public void removeMember(Team party, UUID player) {
         party.removeMember(player);
         playerParty.remove(player);
         setDirty();
+        NeoForge.EVENT_BUS.post(new TeamChangeEvent(player, party.id(), player));
+    }
+
+    private UUID teamIdOf(UUID player) {
+        return playerParty.getOrDefault(player, player);
     }
 
     public void setRank(Team party, UUID player, TeamRank rank) {
@@ -120,9 +131,11 @@ public class ClaimsData extends SavedData {
 
     /** Removes a party: its members go back to their personal teams. Remove its claims first. */
     public void deleteParty(Team party) {
-        for (UUID member : List.copyOf(party.members().keySet())) playerParty.remove(member);
+        List<UUID> members = List.copyOf(party.members().keySet());
+        for (UUID member : members) playerParty.remove(member);
         teams.remove(party.id());
         setDirty();
+        for (UUID member : members) NeoForge.EVENT_BUS.post(new TeamChangeEvent(member, party.id(), member));
     }
 
     // ---------------------------------------------------------------- claims

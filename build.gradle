@@ -197,6 +197,7 @@ neoForge.ideSyncTask generateModMetadata
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
+            artifactId = project.mod_id // the folder name has a space, which Maven doesn't allow
             from components.java
         }
     }
