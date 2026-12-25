@@ -39,7 +39,7 @@ See [[Protection]] for what each one means.
 
 ## Client
 
-Keybind **K** (Team screen) is in Controls under Succs Claims.
+The Team screen key is in Controls under Succs Claims. It has no key by default: the banner button in the inventory opens it.
 
 ## Saved data
 

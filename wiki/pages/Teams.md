@@ -53,6 +53,6 @@ The colour is used for your claims on the map.
 | `/teams ally add/remove <player>`, `/teams ally list` | officer+ | |
 | `/teams settings [setting] [value]` | officer+ to change | see [[Protection]] |
 
-Everything here can also be done in the [[Team Screen]] (press **K**).
+Everything here can also be done in the [[Team Screen]] (the banner button in your inventory).
 
 > The command is `/teams`, not `/team`: vanilla's scoreboard `/team` already exists.

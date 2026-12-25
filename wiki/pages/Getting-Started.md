@@ -27,7 +27,7 @@ Click the flag again to move the map normally. See [[JourneyMap]].
 
 ## Play with friends
 
-1. Make a team: `/teams create Builders` (or press **K** and use the Team tab).
+1. Make a team: `/teams create Builders` (or click the banner button in the top-left of your inventory and use the Team tab).
 2. Invite them: `/teams invite Steve`.
 3. They join: `/teams join Builders`.
 

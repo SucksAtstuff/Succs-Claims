@@ -16,7 +16,7 @@ You can also right-click the fullscreen map and open **Claims** to act on the ch
 
 ## Team screen
 
-Press **K** (change it in Controls), click the Team button on the fullscreen map, or use the right-click menu's "Team..." entry. Tabs:
+Click the banner button in the top-left corner of the inventory screen (or bind a key in Controls), click the Team button on the fullscreen map, or use the right-click menu's "Team..." entry. Tabs:
 - **Team**: create a team or accept invites; rename, change color, leave or disband; claim usage.
 - **Members**: promote, demote, kick, transfer ownership; invite online players.
 - **Allies**: add online players as allies, remove allies.
